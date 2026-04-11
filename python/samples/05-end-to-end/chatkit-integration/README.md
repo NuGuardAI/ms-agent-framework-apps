@@ -172,12 +172,17 @@ cd python/samples/05-end-to-end/chatkit-integration
 pip install agent-framework-chatkit fastapi uvicorn azure-identity
 ```
 
-2. **Configure Azure OpenAI:**
+2. ~~**Configure Azure OpenAI:**~~ (Deprecated - Use FOUNDRY environment variables)
 
 ```bash
-export AZURE_OPENAI_ENDPOINT="https://your-resource.openai.azure.com/"
-export AZURE_OPENAI_API_VERSION="2024-06-01"
-export AZURE_OPENAI_MODEL="gpt-4o"
+# Deprecated: These variables are no longer used by FoundryChatClient
+# export AZURE_OPENAI_ENDPOINT="https://your-resource.openai.azure.com/"
+# export AZURE_OPENAI_API_VERSION="2024-06-01"
+# export AZURE_OPENAI_MODEL="gpt-4o"
+
+# Use these instead (usually found in your .env file):
+export FOUNDRY_PROJECT_ENDPOINT="your-foundry-endpoint"
+export FOUNDRY_MODEL="your-model-deployment-name"
 ```
 
 3. **Authenticate with Azure:**

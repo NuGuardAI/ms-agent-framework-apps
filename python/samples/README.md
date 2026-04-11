@@ -176,3 +176,16 @@ Some sample files include XML-style snippet tags (for example `<snippet_name>` a
 - [Agent Framework Documentation](https://learn.microsoft.com/agent-framework/)
 - [AGENTS.md](./AGENTS.md) — Structure documentation for maintainers
 - [SAMPLE_GUIDELINES.md](./SAMPLE_GUIDELINES.md) — Coding conventions for samples
+
+## Additional Comments About (./05-end-to-end/) - applications, evaluation, demos
+
+### chatkit-integration
+The Azure endpoint is used for three things, not just location mapping:
+
+- Main agent reasoning — Every user message goes through self.weather_agent.run(agent_messages). The LLM decides which tools to call (get_weather, get_time, show_city_selector), interprets results, and generates the conversational response. The weather data itself is fake/random, but the LLM narrates and contextualizes it.
+
+- Thread title generation (_update_thread_title, line ~305) — A separate lightweight call (get_response with max_tokens=20) is made to the same Azure endpoint to auto-generate a short conversation title from the user's first few messages.
+
+- Image analysis — The agent instructions mention vision capabilities ("When users upload images, you will automatically receive them and can analyze their content"). Uploaded images are passed through ThreadItemConverter into the agent message context and analyzed by the model.
+
+So the Azure OpenAI endpoint is the brain of the whole app — it handles all natural language, tool-calling decisions, image understanding, and title generation. The actual weather numbers are fake randint data that the LLM simply receives as a tool result and reports back conversationally.
