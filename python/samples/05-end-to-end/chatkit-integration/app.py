@@ -1,10 +1,10 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = [
-#     "fastapi",
-#     "uvicorn",
-# ]
-# ///
+## /// script
+## requires-python = ">=3.10"
+## dependencies = [
+##     "fastapi",
+##     "uvicorn",
+## ]
+## ///
 # Run with any PEP 723 compatible runner, e.g.:
 #   uv run samples/demos/chatkit-integration/app.py
 
@@ -28,7 +28,7 @@ from typing import Annotated, Any
 import uvicorn
 
 # Agent Framework imports
-from agent_framework import Agent, AgentResponseUpdate, FunctionResultContent, Message, Role, tool
+from agent_framework import Agent, AgentResponseUpdate, Content, Message, Role, tool
 from agent_framework.foundry import FoundryChatClient
 
 # Agent Framework ChatKit integration
@@ -348,8 +348,6 @@ class WeatherChatKitServer(ChatKitServer[dict[str, Any]]):
         runs the agent, converts the response back to ChatKit events using stream_agent_response,
         and creates interactive weather widgets when weather data is queried.
         """
-        from agent_framework import FunctionResultContent
-
         if input_user_message is None:
             logger.debug("Received None user message, skipping")
             return
@@ -391,7 +389,7 @@ class WeatherChatKitServer(ChatKitServer[dict[str, Any]]):
                     # Check for function results in the update
                     if update.contents:
                         for content in update.contents:
-                            if isinstance(content, FunctionResultContent):
+                            if isinstance(content, Content) and content.type == "function_result":
                                 result = content.result
 
                                 # Check if it's a WeatherResponse (string subclass with weather_data attribute)
@@ -488,7 +486,7 @@ class WeatherChatKitServer(ChatKitServer[dict[str, Any]]):
                     # Check for function results in the update
                     if update.contents:
                         for content in update.contents:
-                            if isinstance(content, FunctionResultContent):
+                            if isinstance(content, Content) and content.type == "function_result":
                                 result = content.result
 
                                 # Check if it's a WeatherResponse (string subclass with weather_data attribute)
